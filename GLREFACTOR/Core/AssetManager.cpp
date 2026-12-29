@@ -299,10 +299,6 @@ namespace AssetManager {
 
         Mesh screenQuad("ScreenQuad", scrQuad, quadIndices);
 
-        // Textures
-        genTexture("Cinema.jpg");
-        genTexture("outlasttest.png");
-
         // Lights
         for (int i = 0; i < 300; i++) {
             Light newLight;
