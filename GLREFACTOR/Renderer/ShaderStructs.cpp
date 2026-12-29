@@ -56,7 +56,7 @@ void Shader::load(std::string vertPath, std::string fragPath) {
     glLinkProgram(tempID);
 
     if (checkCompileErrors(tempID, "PROGRAM")) {
-        if (m_ID == -1) {
+        if (m_ID != -1) {
             glDeleteProgram(m_ID);
         }
         
