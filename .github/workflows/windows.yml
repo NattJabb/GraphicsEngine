@@ -1,0 +1,35 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        configuration: [Debug, Release]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build the x64 solution
+        run: msbuild GLREFACTOR.sln /m /p:Platform=x64 /p:Configuration=${{ matrix.configuration }}
+      - name: Check executable and scene assets
+        shell: pwsh
+        run: |
+          $output = 'x64/${{ matrix.configuration }}'
+          foreach ($file in 'GraphicsEngine.exe', 'res/Objs/cube.obj', 'res/Shaders/LightingPass.frag') {
+            if (!(Test-Path -LiteralPath "$output/$file" -PathType Leaf)) {
+              throw "Build output missing $file"
+            }
+          }
