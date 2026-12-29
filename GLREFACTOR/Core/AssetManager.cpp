@@ -319,15 +319,19 @@ namespace AssetManager {
     };
 
     void genTexture(std::string texName) {
-        unsigned int newTex;
-        glGenTextures(1, &newTex);
-        glBindTexture(GL_TEXTURE_2D, newTex);
-
         int width, height, nrChannels;
 
         stbi_set_flip_vertically_on_load(true);
         std::string path = "res/Textures/" + texName;
-        unsigned char* data = stbi_load(path.c_str(), &width, &height, &nrChannels, 0);
+        unsigned char* data = stbi_load(path.c_str(), &width, &height, &nrChannels, STBI_rgb);
+        if (!data) {
+            std::cerr << "Skipping unavailable texture: " << path << std::endl;
+            return;
+        }
+
+        unsigned int newTex;
+        glGenTextures(1, &newTex);
+        glBindTexture(GL_TEXTURE_2D, newTex);
 
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
